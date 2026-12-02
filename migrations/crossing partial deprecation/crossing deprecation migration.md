@@ -4,7 +4,7 @@ version: 0.1.0
 note: very much WIP at the moment
 ---
 
-# Crossing=* deprecation plan:
+# Crossing=* deprecation plan for Miami Dade County Fl:
 
 Go through areas I’ve mapped to silver tier geometry in iD and update geometry and alignment as needed to PWG silver tier (my pass 1 pedestrian) with the new 2026 aerials from the county. Load the same area into JOSM with [Amy Bordenave’s PWG visualizer paint style and tagging preset](https://github.com/lumikeiju/osm-us-pwg) and update tagging of all pedestrian ways to silver tier. Once I finish my JOSM tagging presets, visualizations and validators for my pass system, I also run those for pass 1 (over the whole area). Assuming the [deprecation vote passes](https://wiki.openstreetmap.org/wiki/Proposal:Highway_crossing_cleanup) (which I hope it does), once it ends up in the id tagging schema and that lands in iD and that version is on the main OSM website I will go through and remove `crossing=*` from the above area, if I haven’t finished the silver tier updates described above by the time the crossing deprecation is in iD removing `crossing=*` will be done as part of that work. 
 Over the next year I will work on updating the rest of county to PWG silver tier and as I do that I will remove `crossing=*` (assuming the vote passes) from the map within the county. Below I have compiled a set of specific tags and how they will be handled as part of this. 
