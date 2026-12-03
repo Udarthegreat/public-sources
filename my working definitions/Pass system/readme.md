@@ -1,6 +1,6 @@
 ---
 draft: 1
-version: 0.1.0
+version: 0.2.0
 note: very much WIP at the moment
 ---
 
@@ -42,7 +42,7 @@ The above applies to all roads except parking lots tho get started on those in t
 This should obviously be started after roads pass 1, but it ideally is also started after pedestrian pass 1.
 
  - Geometry:
-     - All stop lines should be mapped (`road_marking=stop_line`) along with `stroke=*`.
+     - All stop lines should be mapped (`road_marking=stop_line`) along with `stroke=*` (no other road markings in this pass though).
 	- ~
  - Vertices/Nodes:
      - All `noexit`'s should be mapped, including service roads.
@@ -53,9 +53,10 @@ This should obviously be started after roads pass 1, but it ideally is also star
 	- All directional lanes should be tagged (`lanes:backward`, `forward` and `both_ways`) should be mapped.
 	- All `turn:lanes` should be mapped, including directional `turn:lanes`.
 	- All other lane-based tagging should be mapped (like `change:lanes` and `bicycle:lanes` etc.). 
+	- Where applicable `placement=*` along with directional placement.
 	- All roads should have whether or not they are lit (`lit=*`) tagged (from streetside imagery and/or survey).
 	- All `hazard=*` is mapped.
-	- All `maxspeed=*` is mapped (this includes `and maxspeed:advisory=*` and conditional speed limits) (and other speed/weight etc. limits).
+	- All `maxspeed=*` is mapped (this includes `maxspeed:advisory=*` and conditional speed limits) (and other speed/weight etc. limits).
 	- Most roads should have a `type=street` relation that links them to other surrounding infra that is associated with the particular road (basically all roads that have sidewalks along them should have a street relation including the road and its associated sidewalks and other elements).
 	- Where applicable service roads should have service=* tagged (this does not mean adding random `service=driveway`'s just because you feel like it)
 	- Where applicable `shoulder=*` should be tagged
@@ -107,18 +108,19 @@ The first pedestrian pass can be done at the same time as the first road pass bu
 		- Start on `footway=access_aisle`.
 		- Start on `footway=residential`.
 	- All `surface=*` tags should be mapped.
+	- For all connectors between a sidewalks main centerline and a crossing tag as a sidewalk + `crossing_link=yes`
 	- When applicable access tags should be mapped (like for private facilities)
 	- For crossings all of the following tags should be tagged:
-		- For crossings on roads `crossing=*` should always be tagged, either as `unmarked`, `uncontrolled` or `traffic_signals` (there are some rare cases where it can be `no` but I haven't come across any in Miami-Dade as of yet).
+		- Where applicable `crossing=*` should be mapped, only for `crossing=no` and `crosing=informal`, otherwise `crossing=*` should not be set, and since `no` and `informal` are quite rare in Miami Dade at the moment most crossings will not have `crossing=*` set. 
+		crossings on roads `crossing=*` should always be tagged, either as `unmarked`, `uncontrolled` or `traffic_signals` (there are some rare cases where it can be `no` but I haven't come across any in Miami-Dade as of yet).
 		- All `crossing:markings=*` should be mapped and if there are markings the values should be something more specific than `yes` (with a few rare exceptions).
 		- All `crossing:signals=*`(`yes` or `no`) should be mapped.
 		- Start on `crossing:signed=*`, though ideally most are mapped by the end of the pass.
 		- Start on  `traffic_signals:countdown=yes`. 
-		- Start on tagging RRFB's at crossings these being be tagged as `flashing_lights=*` + `crossing:signed=*` + `crossing_ref=rrfb`, most of these should be mapped by the first pass but not necessarily all. 
+		- Start on tagging RRFB's at crossings these being be tagged as `flashing_lights=*` + `crossing:signals=*` + `crossing:signed=*` + `crossing_ref=rrfb`, most of these should be mapped by the first pass but not necessarily all. 
 		- All `crossing:island=*` should be tagged.
 		- Start on `crossing:continuous=yes`.
-	- For all access aisles `access_aisle:markings=*` tags should be tagged.
-	- All road-based sidewalk tagging should be in place (though this is done at the end once all the sidewalk ways along a road have been mapped separately).
+	- All road-based sidewalk tagging should be in place (though this is done at the end once all the sidewalk ways along a road have been mapped separately) to avoid unnecessary splitting.
 	- For staircase all of the following should be tagged:
 		- All `incline=*` (`up` or `down` not a percent) should be tagged.
 		- Start on `handrail=*`.
@@ -132,7 +134,7 @@ The first pedestrian pass can be done at the same time as the first road pass bu
 This pass should be started after the first pedestrian pass, and can be done at the same time as the second road pass though not it does not need to be. 
 
  - Geometry:
-	- Wherever there is a ramp split out a way and add `incline-*`, and more generally wherever there is an incline or of note, split it out and add the tag.
+	- Wherever there is a ramp split out a way and add `incline=*`, and more generally wherever there is an incline of note, split it out and add the tag.
 	- ~
  - Vertices/Nodes:
 	- All kerb vertices (`barrier=kerb`) should be mapped along with `kerb=*` and `tactile_paving=*`.
@@ -149,20 +151,20 @@ This pass should be started after the first pedestrian pass, and can be done at 
 		- Where applicable `crossing:continuous=yes` should be mapped/tagged.
 		- All `button_operated=*` should be tagged (on signalized crossings).
 		- All `flashing_lights=*` should be tagged.
+	- For all access aisles `access_aisle:markings=*` tags should be tagged.
 	- All tactile paving (including primitive) should be tagged.
 	- ALL `lit=*` should be tagged.
 	- For staircases all of the following tags should be tagged:
 		- All  `step_count=*` should be tagged.
-		- All `handrail=*`.
+		- All `handrail=*` should be tagged.
 		- All `tactile_paving=*` (`yes`, `no`, `primitive`).
 		- All `ramp=*`.
 		- Where applicable `flat_steps=*`.
-		- ALl `handrail=*` should be tagged.
 	- ~
 
 ### pedestrian pass 3:
 
-This pass should be started after the second pedestrian pass, and can be done at the same time as the second road pass though not it does not need to be.
+This pass should be started after the second pedestrian pass, and can be done at the same time as the second road pass though not it does not need to be and should be done before roads pass 3.
 
  - Geometry:
 	- ~
