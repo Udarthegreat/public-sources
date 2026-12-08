@@ -1,0 +1,66 @@
+{
+	"schemaVersion": 1,
+	"id": "custom-dtpw305",
+	"name": "Custom feed mapping",
+	"version": "1.0.0",
+	"sourceFeeds": [
+		{
+			"id": "DTPW305",
+			"displayName": "DTPW305",
+			"enabled": true,
+			"geometryTarget": "osm",
+			"streetNameCleanup": true,
+			"additionalTags": [
+				{
+					"key": "public_transport",
+					"value": {
+						"kind": "constant",
+						"value": "platform"
+					},
+					"appliesTo": {
+						"locationKinds": [
+							"platform"
+						]
+					}
+				},
+				{
+					"key": "highway",
+					"value": {
+						"kind": "constant",
+						"value": "bus_stop"
+					},
+					"appliesTo": {
+						"locationKinds": [
+							"platform"
+						]
+					}
+				}
+			],
+			"removeKeys": [
+				"gtfs:stop_id",
+				"gtfs:feed",
+				"route_ref",
+				"gtfs_id",
+				"ntd_id"
+			]
+		}
+	],
+	"mappingRules": [
+		{
+			"key": "name",
+			"value": {
+				"kind": "field",
+				"field": "stop_name"
+			}
+		},
+		{
+			"key": "stop_id",
+			"value": {
+				"kind": "field",
+				"field": "stop_id"
+			}
+		}
+	],
+	"candidateRadiusMeters": 50,
+	"autoIdRadiusMeters": 10
+}
