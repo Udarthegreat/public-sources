@@ -34,6 +34,18 @@
 							"platform"
 						]
 					}
+				},
+				{
+					"key": "highway",
+					"value": {
+						"kind": "constant",
+						"value": "bus_stop"
+					},
+					"appliesTo": {
+						"locationKinds": [
+							"platform"
+						]
+					}
 				}
 			],
 			"removeKeys": [
@@ -50,7 +62,7 @@
 			"key": "name",
 			"value": {
 				"kind": "field",
-				"field": "stop_name"
+				"field": "stop_name_expanded"
 			}
 		},
 		{
