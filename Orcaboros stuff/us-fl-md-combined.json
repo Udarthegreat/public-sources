@@ -24,10 +24,34 @@
 					}
 				},
 				{
-					"key": "highway",
+					"key": "bus",
 					"value": {
 						"kind": "constant",
-						"value": "bus_stop"
+						"value": "yes"
+					},
+					"appliesTo": {
+						"locationKinds": [
+							"platform"
+						]
+					}
+				},
+				{
+					"key": "network",
+					"value": {
+						"kind": "constant",
+						"value": "MDT"
+					},
+					"appliesTo": {
+						"locationKinds": [
+							"platform"
+						]
+					}
+				},
+				{
+					"key": "network:wikidata",
+					"value": {
+						"kind": "constant",
+						"value": "Q6317384"
 					},
 					"appliesTo": {
 						"locationKinds": [
